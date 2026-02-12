@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đặng Văn Doanh - .NET Developer</title>
+    <meta name="description" content="CV Đặng Văn Doanh - Lập trình viên .NET chuyên nghiệp">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        dark: {
+                            900: '#0f172a',
+                            800: '#1e293b',
+                            700: '#334155',
+                        },
+                        primary: {
+                            400: '#38bdf8', // Light Blue
+                            500: '#0ea5e9', // Sky Blue
+                            600: '#0284c7', // Darker Blue
+                            700: '#0369a1', // Deeper Blue
+                        }
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                        'bounce-slow': 'bounce 3s infinite',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        .dark .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .section-title {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 2rem;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #38bdf8, #0ea5e9);
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-primary-500 selection:text-white bg-slate-50 text-slate-900 dark:bg-[#0f172a] dark:text-[#e2e8f0] transition-colors duration-300">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 transition-all duration-300 glass-card border-b border-slate-200 dark:border-white/5">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-primary-500 to-primary-700 dark:from-primary-400 dark:to-primary-600">CV ONLINE</a>
+            
+            <div class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-600 dark:text-slate-300">
+                <a href="#about" class="hover:text-primary-500 dark:hover:text-primary-400 transition-colors" data-vi="Giới thiệu" data-en="About">Giới thiệu</a>
+                <a href="#skills" class="hover:text-primary-500 dark:hover:text-primary-400 transition-colors" data-vi="Kỹ năng" data-en="Skills">Kỹ năng</a>
+                <a href="#projects" class="hover:text-primary-500 dark:hover:text-primary-400 transition-colors" data-vi="Dự án" data-en="Projects">Dự án</a>
+                <a href="#education" class="hover:text-primary-500 dark:hover:text-primary-400 transition-colors" data-vi="Học vấn" data-en="Education">Học vấn</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <!-- Language Toggle Button -->
+                <button id="lang-toggle" class="w-10 h-10 rounded-full border border-slate-200 dark:border-slate-700 overflow-hidden transition-all hover:scale-110 focus:outline-none shadow-sm">
+                    <div id="flag-vi" class="w-full h-full">
+                        <svg class="w-full h-full object-cover" enable-background="new 0 0 512 512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><circle cx="256" cy="256" fill="#d80027" r="256"></circle><path d="m256 133.565 27.628 85.029h89.405l-72.331 52.55 27.628 85.03-72.33-52.551-72.33 52.551 27.628-85.03-72.33-52.55h89.404z" fill="#ffda44"></path></svg>
+                    </div>
+                    <div id="flag-en" class="w-full h-full hidden">
+                        <svg class="w-full h-full object-cover" enable-background="new 0 0 512 512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><circle cx="256" cy="256" fill="#f0f0f0" r="256"></circle><g fill="#d80027"><path d="m244.87 256h267.13c0-23.106-3.08-45.49-8.819-66.783h-258.311z"></path><path d="m244.87 122.435h229.556c-15.671-25.572-35.708-48.175-59.07-66.783h-170.486z"></path><path d="m256 512c60.249 0 115.626-20.824 159.356-55.652h-318.712c43.73 34.828 99.107 55.652 159.356 55.652z"></path><path d="m37.574 389.565h436.852c12.581-20.529 22.338-42.969 28.755-66.783h-494.362c6.417 23.814 16.174 46.254 28.755 66.783z"></path></g><path d="m118.584 39.978h23.329l-21.7 15.765 8.289 25.509-21.699-15.765-21.699 15.765 7.16-22.037c-19.106 15.915-35.852 34.561-49.652 55.337h7.475l-13.813 10.035c-2.152 3.59-4.216 7.237-6.194 10.938l6.596 20.301-12.306-8.941c-3.059 6.481-5.857 13.108-8.372 19.873l7.267 22.368h26.822l-21.7 15.765 8.289 25.509-21.699-15.765-12.998 9.444c-1.301 10.458-1.979 21.11-1.979 31.921h256c0-141.384 0-158.052 0-256-50.572 0-97.715 14.67-137.416 39.978zm9.918 190.422-21.699-15.765-21.699 15.765 8.289-25.509-21.7-15.765h26.822l8.288-25.509 8.288 25.509h26.822l-21.7 15.765zm-8.289-100.083 8.289 25.509-21.699-15.765-21.699 15.765 8.289-25.509-21.7-15.765h26.822l8.288-25.509 8.288 25.509h26.822zm100.115 100.083-21.699-15.765-21.699 15.765 8.289-25.509-21.7-15.765h26.822l8.288-25.509 8.288 25.509h26.822l-21.7 15.765zm-8.289-100.083 8.289 25.509-21.699-15.765-21.699 15.765 8.289-25.509-21.7-15.765h26.822l8.288-25.509 8.288 25.509h26.822zm0-74.574 8.289 25.509-21.699-15.765-21.699 15.765 8.289-25.509-21.7-15.765h26.822l8.288-25.509 8.288 25.509h26.822z" fill="#0052b4"></path></svg>
+                    </div>
+                </button>
+
+                <!-- Theme Toggle Button -->
+                <button id="theme-toggle" class="w-10 h-10 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-yellow-400 flex items-center justify-center transition-all hover:bg-slate-300 dark:hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-primary-500" aria-label="Toggle Dark Mode">
+                    <i class="fas fa-sun hidden dark:block"></i>
+                    <i class="fas fa-moon block dark:hidden text-slate-600"></i>
+                </button>
+
+                <a href="mailto:doanhidm1@gmail.com" class="hidden md:inline-block px-5 py-2 rounded-full bg-primary-600 hover:bg-primary-500 text-white font-semibold transition-all text-sm" data-vi="Liên hệ tôi" data-en="Contact Me">
+                    Liên hệ tôi
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative pt-32 pb-20 flex items-center justify-center overflow-hidden">
+        <!-- Background decorative elements -->
+        <div class="absolute top-20 left-10 w-72 h-72 bg-blue-500/30 dark:bg-primary-500/20 rounded-full blur-3xl animate-pulse"></div>
+        <div class="absolute bottom-20 right-10 w-96 h-96 bg-purple-500/30 dark:bg-purple-500/10 rounded-full blur-3xl"></div>
+
+        <div class="container mx-auto px-6 grid md:grid-cols-2 gap-12 items-center relative z-10">
+            <div class="order-2 md:order-1 animate-fade-in-up">
+                <h1 class="text-4xl md:text-6xl font-bold leading-tight mb-4 text-slate-900 dark:text-white">
+                    <span data-vi="Xin chào, tôi là" data-en="Hello, I am">Xin chào, tôi là</span> <br>
+                    <span class="bg-clip-text text-transparent bg-gradient-to-r from-primary-500 via-sky-500 to-primary-700 dark:from-primary-400 dark:via-sky-300 dark:to-white">Đặng Văn Doanh</span>
+                </h1>
+                <h2 class="text-2xl md:text-3xl text-slate-600 dark:text-slate-400 font-light mb-6">
+                    <span data-vi="Lập trình viên" data-en="Developer">Lập trình viên</span> <span class="text-slate-900 dark:text-white font-medium">.NET</span>
+                </h2>
+                <p class="text-slate-600 dark:text-slate-400 text-lg mb-8 leading-relaxed">
+                    <span data-vi="Đam mê xây dựng các ứng dụng web hiệu năng cao với ASP.NET Core." data-en="Passionate about building high-performance web applications with ASP.NET Core.">Đam mê xây dựng các ứng dụng web hiệu năng cao với ASP.NET Core.</span>
+                    <span data-vi="Tập trung vào Clean Architecture và trải nghiệm người dùng tối ưu." data-en="Focusing on Clean Architecture and optimal user experience.">Tập trung vào Clean Architecture và trải nghiệm người dùng tối ưu.</span>
+                </p>
+                
+                <div class="flex flex-wrap gap-4">
+                    <!-- Contact Info Items -->
+                     <div class="flex items-center text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-800/50 px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-primary-500/50 transition-colors shadow-sm dark:shadow-none">
+                        <i class="fas fa-envelope text-primary-500 dark:text-primary-400 mr-3"></i>
+                        <span>doanhidm1@gmail.com</span>
+                    </div>
+                    <div class="flex items-center text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-800/50 px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-primary-500/50 transition-colors shadow-sm dark:shadow-none">
+                        <i class="fas fa-phone text-primary-500 dark:text-primary-400 mr-3"></i>
+                        <span>0916 523 843</span>
+                    </div>
+                    <div class="flex items-center text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-800/50 px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-primary-500/50 transition-colors shadow-sm dark:shadow-none">
+                        <i class="fas fa-map-marker-alt text-primary-500 dark:text-primary-400 mr-3"></i>
+                        <span data-vi="Hoàng Liệt, Hà Nội" data-en="Hoang Liet, Hanoi">Hoàng Liệt, Hà Nội</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="order-1 md:order-2 flex justify-center md:justify-end relative animate-fade-in-up" style="animation-delay: 0.2s">
+                <!-- Avatar Container -->
+                <div class="relative w-64 h-64 md:w-80 md:h-80">
+                    <div class="absolute inset-0 bg-gradient-to-br from-primary-500 to-purple-600 rounded-full blur-2xl opacity-20 dark:opacity-40 animate-pulse"></div>
+                    <div class="relative w-full h-full rounded-full border-4 border-white dark:border-slate-800 overflow-hidden shadow-2xl bg-white dark:bg-slate-800 flex items-center justify-center">
+                        <span class="text-6xl text-slate-300 dark:text-slate-600 font-bold bg-slate-100 dark:bg-slate-900 w-full h-full flex items-center justify-center">DVD</span>
+                    </div>
+                    <div class="absolute -bottom-4 -right-4 bg-white dark:bg-slate-800 px-4 py-2 rounded-lg shadow-xl border border-slate-100 dark:border-slate-700 flex items-center gap-2 animate-bounce-slow">
+                        <div class="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
+                        <span class="text-sm font-medium text-slate-800 dark:text-white" data-vi="Open for work" data-en="Open for work">Open for work</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white dark:bg-slate-900/50 transition-colors duration-300">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold mb-12 section-title text-slate-900 dark:text-white" data-vi="Giới Thiệu" data-en="About Me">Giới Thiệu</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="md:col-span-2 space-y-4 text-slate-600 dark:text-slate-300 leading-relaxed">
+                    <p>
+                        <span data-vi="Tôi là một Lập trình viên .NET trẻ tuổi (2002) với niềm đam mê sâu sắc về công nghệ phần mềm." data-en="I am a young .NET Developer (2002) with a deep passion for software technology.">Tôi là một Lập trình viên .NET trẻ tuổi (2002) với niềm đam mê sâu sắc về công nghệ phần mềm.</span>
+                        <span data-vi="Tôi vừa tốt nghiệp chuyên ngành Công nghệ phần mềm tại Đại học Điện Lực với GPA 3.22." data-en="I have just graduated in Software Engineering from Electric Power University with a GPA of 3.22.">Tôi vừa tốt nghiệp chuyên ngành Công nghệ phần mềm tại Đại học Điện Lực với GPA 3.22.</span>
+                    </p>
+                    <p>
+                        <span data-vi="Tôi trân trọng giá trị của Clean Code và các nguyên lý thiết kế hệ thống vững chắc (SOLID, Design Patterns)." data-en="I value Clean Code and solid system design principles (SOLID, Design Patterns).">Tôi trân trọng giá trị của Clean Code và các nguyên lý thiết kế hệ thống vững chắc (SOLID, Design Patterns).</span>
+                        <span data-vi="Mục tiêu dài hạn của tôi là trở thành một Full-stack Developer chuyên nghiệp và đóng góp vào những sản phẩm công nghệ có giá trị thực tiễn cao." data-en="My long-term goal is to become a professional Full-stack Developer and contribute to high practical value technology products.">Mục tiêu dài hạn của tôi là trở thành một Full-stack Developer chuyên nghiệp và đóng góp vào những sản phẩm công nghệ có giá trị thực tiễn cao.</span>
+                    </p>
+                    <div class="grid grid-cols-2 gap-4 mt-6">
+                        <div class="p-4 bg-slate-50 dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700">
+                            <h4 class="text-primary-600 dark:text-primary-400 font-bold text-lg" data-vi="Trách nhiệm" data-en="Responsibility">Trách nhiệm</h4>
+                            <p class="text-sm mt-1" data-vi="Luôn cam kết và kỷ luật với công việc được giao." data-en="Always committed and disciplined with assigned work.">Luôn cam kết và kỷ luật với công việc được giao.</p>
+                        </div>
+                        <div class="p-4 bg-slate-50 dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700">
+                            <h4 class="text-primary-600 dark:text-primary-400 font-bold text-lg" data-vi="Tư duy Logic" data-en="Logical Thinking">Tư duy Logic</h4>
+                            <p class="text-sm mt-1" data-vi="Khả năng phân tích và giải quyết vấn đề hiệu quả." data-en="Ability to analyze and solve problems effectively.">Khả năng phân tích và giải quyết vấn đề hiệu quả.</p>
+                        </div>
+                        <div class="p-4 bg-slate-50 dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700">
+                            <h4 class="text-primary-600 dark:text-primary-400 font-bold text-lg" data-vi="Học hỏi" data-en="Learning">Học hỏi</h4>
+                            <p class="text-sm mt-1" data-vi="Đọc hiểu tài liệu Tiếng Anh tốt (TOEIC 895)." data-en="Good English reading comprehension (TOEIC 895).">Đọc hiểu tài liệu Tiếng Anh tốt (TOEIC 895).</p>
+                        </div>
+                         <div class="p-4 bg-slate-50 dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700">
+                            <h4 class="text-primary-600 dark:text-primary-400 font-bold text-lg" data-vi="AI Tools" data-en="AI Tools">AI Tools</h4>
+                            <p class="text-sm mt-1" data-vi="Thành thạo Cursor, Antigravity để tối ưu năng suất." data-en="Proficient in Cursor, Antigravity to optimize productivity.">Thành thạo Cursor, Antigravity để tối ưu năng suất.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-slate-50 dark:bg-slate-800 p-6 rounded-xl border border-slate-200 dark:border-slate-700 h-fit transition-colors">
+                    <h3 class="text-xl font-bold mb-4 text-slate-900 dark:text-white" data-vi="Thông tin cơ bản" data-en="Basic Info"><i class="fas fa-info-circle mr-2 text-primary-500"></i>Thông tin cơ bản</h3>
+                    <ul class="space-y-4 text-slate-600 dark:text-slate-300">
+                        <li class="flex justify-between border-b border-slate-200 dark:border-slate-700 pb-2">
+                            <span data-vi="Ngày sinh:" data-en="DoB:">Ngày sinh:</span>
+                            <span class="text-slate-900 dark:text-white">24/08/2002</span>
+                        </li>
+                        <li class="flex justify-between border-b border-slate-200 dark:border-slate-700 pb-2">
+                            <span data-vi="Giới tính:" data-en="Gender:">Giới tính:</span>
+                            <span class="text-slate-900 dark:text-white" data-vi="Nam" data-en="Male">Nam</span>
+                        </li>
+                        <li class="flex justify-between border-b border-slate-200 dark:border-slate-700 pb-2">
+                            <span data-vi="Ngoại ngữ:" data-en="Languages:">Ngoại ngữ:</span>
+                            <span class="text-slate-900 dark:text-white">TOEIC 895</span>
+                        </li>
+                         <li class="flex justify-between pt-2">
+                            <span data-vi="Địa chỉ:" data-en="Address:">Địa chỉ:</span>
+                            <span class="text-slate-900 dark:text-white text-right" data-vi="TP Hà Nội" data-en="Hanoi City">TP Hà Nội</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 bg-slate-50 dark:bg-[#0f172a] transition-colors duration-300">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold mb-12 section-title text-slate-900 dark:text-white" data-vi="Kỹ Năng Chuyên Môn" data-en="Professional Skills">Kỹ Năng Chuyên Môn</h2>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Skill Card 1 -->
+                <div class="glass-card p-6 rounded-xl hover:bg-white dark:hover:bg-slate-800/80 transition-all group">
+                    <div class="w-12 h-12 bg-blue-100 dark:bg-blue-500/20 rounded-lg flex items-center justify-center mb-4 text-blue-600 dark:text-blue-400 text-2xl group-hover:scale-110 transition-transform">
+                        <i class="fas fa-server"></i>
+                    </div>
+                     <h3 class="text-xl font-bold mb-3 text-slate-900 dark:text-white">Backend .NET</h3>
+                     <div class="flex flex-wrap gap-2">
+                         <span class="px-2 py-1 text-xs rounded bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">C#</span>
+                         <span class="px-2 py-1 text-xs rounded bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">ASP.NET Core MVC</span>
+                         <span class="px-2 py-1 text-xs rounded bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">Entity Framework</span>
+                         <span class="px-2 py-1 text-xs rounded bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">Identity</span>
+                         <span class="px-2 py-1 text-xs rounded bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">LINQ</span>
+                         <span class="px-2 py-1 text-xs rounded bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">SignalR</span>
+                     </div>
+                </div>
+
+                <!-- Skill Card 2 -->
+                <div class="glass-card p-6 rounded-xl hover:bg-white dark:hover:bg-slate-800/80 transition-all group">
+                    <div class="w-12 h-12 bg-orange-100 dark:bg-orange-500/20 rounded-lg flex items-center justify-center mb-4 text-orange-600 dark:text-orange-400 text-2xl group-hover:scale-110 transition-transform">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                     <h3 class="text-xl font-bold mb-3 text-slate-900 dark:text-white">Frontend Basic</h3>
+                     <div class="flex flex-wrap gap-2">
+                         <span class="px-2 py-1 text-xs rounded bg-orange-100 dark:bg-orange-900/50 text-orange-700 dark:text-orange-300 border border-orange-200 dark:border-orange-800">HTML5</span>
+                         <span class="px-2 py-1 text-xs rounded bg-orange-100 dark:bg-orange-900/50 text-orange-700 dark:text-orange-300 border border-orange-200 dark:border-orange-800">CSS3</span>
+                         <span class="px-2 py-1 text-xs rounded bg-orange-100 dark:bg-orange-900/50 text-orange-700 dark:text-orange-300 border border-orange-200 dark:border-orange-800">JavaScript</span>
+                         <span class="px-2 py-1 text-xs rounded bg-orange-100 dark:bg-orange-900/50 text-orange-700 dark:text-orange-300 border border-orange-200 dark:border-orange-800">Bootstrap</span>
+                         <span class="px-2 py-1 text-xs rounded bg-orange-100 dark:bg-orange-900/50 text-orange-700 dark:text-orange-300 border border-orange-200 dark:border-orange-800">jQuery</span>
+                     </div>
+                </div>
+
+                <!-- Skill Card 3 -->
+                <div class="glass-card p-6 rounded-xl hover:bg-white dark:hover:bg-slate-800/80 transition-all group">
+                    <div class="w-12 h-12 bg-green-100 dark:bg-green-500/20 rounded-lg flex items-center justify-center mb-4 text-green-600 dark:text-green-400 text-2xl group-hover:scale-110 transition-transform">
+                         <i class="fas fa-database"></i>
+                    </div>
+                     <h3 class="text-xl font-bold mb-3 text-slate-900 dark:text-white">Database</h3>
+                     <div class="flex flex-wrap gap-2">
+                         <span class="px-2 py-1 text-xs rounded bg-green-100 dark:bg-green-900/50 text-green-700 dark:text-green-300 border border-green-200 dark:border-green-800">SQL Server</span>
+                         <span class="px-2 py-1 text-xs rounded bg-green-100 dark:bg-green-900/50 text-green-700 dark:text-green-300 border border-green-200 dark:border-green-800">MySQL</span>
+                         <span class="px-2 py-1 text-xs rounded bg-green-100 dark:bg-green-900/50 text-green-700 dark:text-green-300 border border-green-200 dark:border-green-800">T-SQL</span>
+                     </div>
+                </div>
+
+                <!-- Skill Card 4 -->
+                <div class="glass-card p-6 rounded-xl hover:bg-white dark:hover:bg-slate-800/80 transition-all group">
+                    <div class="w-12 h-12 bg-purple-100 dark:bg-purple-500/20 rounded-lg flex items-center justify-center mb-4 text-purple-600 dark:text-purple-400 text-2xl group-hover:scale-110 transition-transform">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                     <h3 class="text-xl font-bold mb-3 text-slate-900 dark:text-white">Architecture & Tools</h3>
+                     <div class="flex flex-wrap gap-2">
+                         <span class="px-2 py-1 text-xs rounded bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800">Clean Arch</span>
+                         <span class="px-2 py-1 text-xs rounded bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800">SOLID</span>
+                         <span class="px-2 py-1 text-xs rounded bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800">CQRS</span>
+                         <span class="px-2 py-1 text-xs rounded bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800">Git</span>
+                         <span class="px-2 py-1 text-xs rounded bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800">MediatR</span>
+                     </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 bg-white dark:bg-slate-900/50 transition-colors duration-300">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold mb-12 section-title text-slate-900 dark:text-white" data-vi="Dự Án Đã Làm" data-en="Projects">Dự Án Đã Làm</h2>
+            
+            <div class="flex flex-col gap-12">
+                <!-- Project 1 -->
+                <div class="glass-card rounded-2xl overflow-hidden hover:shadow-2xl hover:shadow-primary-500/10 transition-all border border-slate-200 dark:border-slate-700/50">
+                    <div class="grid md:grid-cols-12 gap-0">
+                         <!-- Content side -->
+                        <div class="md:col-span-12 p-8">
+                            <div class="flex flex-wrap items-center justify-between mb-4 gap-2">
+                                <h3 class="text-2xl font-bold text-slate-900 dark:text-white" data-vi="API Ứng dụng học Tiếng Anh EagleTech" data-en="English Learning App API - EagleTech">API Ứng dụng học Tiếng Anh EagleTech</h3>
+                                <span class="text-sm font-medium text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-3 py-1 rounded-full border border-slate-200 dark:border-slate-700">04/2024 - 01/2025</span>
+                            </div>
+                            
+                            <p class="text-slate-600 dark:text-slate-300 mb-6" data-vi="Hệ thống API Backend cho ứng dụng học tiếng Anh, xây dựng theo kiến trúc Clean Architecture chuyên nghiệp." data-en="Backend API system for English learning application, built with professional Clean Architecture.">
+                                Hệ thống API Backend cho ứng dụng học tiếng Anh, xây dựng theo kiến trúc Clean Architecture chuyên nghiệp.
+                            </p>
+
+                            <div class="mb-6">
+                                <h4 class="text-sm font-semibold text-primary-600 dark:text-primary-400 uppercase tracking-wider mb-3" data-vi="Công nghệ sử dụng" data-en="Technologies">Công nghệ sử dụng</h4>
+                                <div class="flex flex-wrap gap-2 text-sm text-slate-600 dark:text-slate-300">
+                                    <span class="px-3 py-1 bg-slate-100 dark:bg-slate-800 rounded-md border border-slate-200 dark:border-slate-700">ASP.NET Core API</span>
+                                    <span class="px-3 py-1 bg-slate-100 dark:bg-slate-800 rounded-md border border-slate-200 dark:border-slate-700">SQL Server 2022</span>
+                                    <span class="px-3 py-1 bg-slate-100 dark:bg-slate-800 rounded-md border border-slate-200 dark:border-slate-700">AutoMapper</span>
+                                    <span class="px-3 py-1 bg-slate-100 dark:bg-slate-800 rounded-md border border-slate-200 dark:border-slate-700">FluentValidation</span>
+                                    <span class="px-3 py-1 bg-slate-100 dark:bg-slate-800 rounded-md border border-slate-200 dark:border-slate-700">MediatR</span>
+                                    <span class="px-3 py-1 bg-slate-100 dark:bg-slate-800 rounded-md border border-slate-200 dark:border-slate-700">MinIO</span>
+                                    <span class="px-3 py-1 bg-slate-100 dark:bg-slate-800 rounded-md border border-slate-200 dark:border-slate-700">Serilog</span>
+                                    <span class="px-3 py-1 bg-slate-100 dark:bg-slate-800 rounded-md border border-slate-200 dark:border-slate-700">SendGrid</span>
+                                </div>
+                            </div>
+
+                            <div class="mb-6 bg-slate-50 dark:bg-slate-900/50 p-4 rounded-lg border border-slate-200 dark:border-slate-800">
+                                <h4 class="text-sm font-semibold text-slate-900 dark:text-white mb-2" data-vi="Chức năng chính:" data-en="Key Features:">Chức năng chính:</h4>
+                                <ul class="list-disc list-inside text-sm text-slate-600 dark:text-slate-400 space-y-1">
+                                    <li data-vi="Xác thực & phân quyền bằng JWT." data-en="Authentication & Authorization with JWT.">Xác thực & phân quyền bằng JWT.</li>
+                                    <li data-vi="API CRUD bao gồm validate dữ liệu, phân trang, xử lí ngoại lệ." data-en="CRUD APIs with data validation, pagination, exception handling.">API CRUD bao gồm validate dữ liệu, phân trang, xử lí ngoại lệ.</li>
+                                    <li data-vi="Logging hệ thống chi tiết bằng Serilog." data-en="Detailed system logging with Serilog.">Logging hệ thống chi tiết bằng Serilog.</li>
+                                    <li data-vi="Lưu trữ file tập trung với MinIO." data-en="Centralized file storage with MinIO.">Lưu trữ file tập trung với MinIO.</li>
+                                    <li data-vi="Gửi mail thông báo tự động qua SendGrid." data-en="Automatic email notifications via SendGrid.">Gửi mail thông báo tự động qua SendGrid.</li>
+                                    <li data-vi="Tài liệu API đầy đủ với Swagger." data-en="Comprehensive API documentation with Swagger.">Tài liệu API đầy đủ với Swagger.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="glass-card rounded-2xl overflow-hidden hover:shadow-2xl hover:shadow-primary-500/10 transition-all border border-slate-200 dark:border-slate-700/50">
+                    <div class="grid md:grid-cols-12 gap-0">
+                         <div class="md:col-span-12 p-8">
+                            <div class="flex flex-wrap items-center justify-between mb-4 gap-2">
+                                <h3 class="text-2xl font-bold text-slate-900 dark:text-white" data-vi="Website Thương Mại Điện Tử" data-en="E-commerce Website">Website Thương Mại Điện Tử</h3>
+                                <div class="flex items-center gap-3">
+                                     <span class="text-sm font-medium text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-3 py-1 rounded-full border border-slate-200 dark:border-slate-700">12/2023 - 03/2024</span>
+                                     <a href="https://github.com/doanhidm1/ecommerce-shop" target="_blank" class="text-slate-600 hover:text-primary-500 dark:text-white dark:hover:text-primary-400 text-lg transition-colors"><i class="fab fa-github"></i></a>
+                                </div>
+                            </div>
+                            
+                            <p class="text-slate-600 dark:text-slate-300 mb-6" data-vi="Website bán hàng cá nhân đầy đủ chức năng cho cả người dùng và quản trị viên (Admin)." data-en="Full-featured personal sales website for both users and administrators.">
+                                Website bán hàng cá nhân đầy đủ chức năng cho cả người dùng và quản trị viên (Admin).
+                            </p>
+                            
+                             <div class="mb-6">
+                                <h4 class="text-sm font-semibold text-primary-600 dark:text-primary-400 uppercase tracking-wider mb-3" data-vi="Công nghệ sử dụng" data-en="Technologies">Công nghệ sử dụng</h4>
+                                <div class="flex flex-wrap gap-2 text-sm text-slate-600 dark:text-slate-300">
+                                    <span class="px-3 py-1 bg-slate-100 dark:bg-slate-800 rounded-md border border-slate-200 dark:border-slate-700">ASP.NET Core MVC</span>
+                                    <span class="px-3 py-1 bg-slate-100 dark:bg-slate-800 rounded-md border border-slate-200 dark:border-slate-700">HTML/CSS/JS</span>
+                                    <span class="px-3 py-1 bg-slate-100 dark:bg-slate-800 rounded-md border border-slate-200 dark:border-slate-700">SQL Server 2022</span>
+                                </div>
+                            </div>
+
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div class="bg-slate-50 dark:bg-slate-900/50 p-4 rounded-lg border border-slate-200 dark:border-slate-800">
+                                    <h4 class="text-sm font-semibold text-slate-900 dark:text-white mb-2" data-vi="Khách hàng:" data-en="Customer:">Khách hàng:</h4>
+                                    <ul class="list-disc list-inside text-sm text-slate-600 dark:text-slate-400 space-y-1">
+                                        <li data-vi="Tìm kiếm, Lọc nâng cao, Sắp xếp, Xem nhanh." data-en="Search, Advanced Filter, Sort, Quick View.">Tìm kiếm, Lọc nâng cao, Sắp xếp, Xem nhanh.</li>
+                                        <li data-vi="Giỏ hàng: Thêm/Sửa/Xóa, Yêu thích." data-en="Cart: Add/Edit/Delete, Wishlist.">Giỏ hàng: Thêm/Sửa/Xóa, Yêu thích.</li>
+                                        <li data-vi="Đặt hàng & Quản lý đơn hàng cá nhân." data-en="Ordering & Personal Order Management.">Đặt hàng & Quản lý đơn hàng cá nhân.</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-slate-50 dark:bg-slate-900/50 p-4 rounded-lg border border-slate-200 dark:border-slate-800">
+                                    <h4 class="text-sm font-semibold text-slate-900 dark:text-white mb-2" data-vi="Quản trị (Admin):" data-en="Admin:">Quản trị (Admin):</h4>
+                                    <ul class="list-disc list-inside text-sm text-slate-600 dark:text-slate-400 space-y-1">
+                                        <li data-vi="Xác thực & phân quyền (Role-based)." data-en="Authentication & Authorization (Role-based).">Xác thực & phân quyền (Role-based).</li>
+                                        <li data-vi="CRUD Sản phẩm, Danh mục, Thương hiệu." data-en="CRUD Products, Categories, Brands.">CRUD Sản phẩm, Danh mục, Thương hiệu.</li>
+                                        <li data-vi="Quản lý Người dùng và Vai trò hệ thống." data-en="Manage Users and System Roles.">Quản lý Người dùng và Vai trò hệ thống.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="glass-card rounded-2xl overflow-hidden hover:shadow-2xl hover:shadow-primary-500/10 transition-all border border-slate-200 dark:border-slate-700/50">
+                    <div class="grid md:grid-cols-12 gap-0">
+                         <div class="md:col-span-12 p-8">
+                            <div class="flex flex-wrap items-center justify-between mb-4 gap-2">
+                                <h3 class="text-2xl font-bold text-slate-900 dark:text-white" data-vi="Phần mềm Quản lý Nhân sự (WinForm)" data-en="HR Management Software (WinForm)">Phần mềm Quản lý Nhân sự (WinForm)</h3>
+                                <div class="flex items-center gap-3">
+                                     <span class="text-sm font-medium text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-3 py-1 rounded-full border border-slate-200 dark:border-slate-700">10/2022 - 11/2022</span>
+                                     <a href="https://github.com/doanhidm1/CNPM" target="_blank" class="text-slate-600 hover:text-primary-500 dark:text-white dark:hover:text-primary-400 text-lg transition-colors"><i class="fab fa-github"></i></a>
+                                </div>
+                            </div>
+                            
+                            <p class="text-slate-600 dark:text-slate-300 mb-6" data-vi="Ứng dụng Desktop quản lý nhân sự cơ bản, dự án nhập môn C# và SQL." data-en="Basic Desktop HR management application, C# and SQL introductory project.">
+                                Ứng dụng Desktop quản lý nhân sự cơ bản, dự án nhập môn C# và SQL.
+                            </p>
+
+                            <div class="mb-6">
+                                <h4 class="text-sm font-semibold text-primary-600 dark:text-primary-400 uppercase tracking-wider mb-3" data-vi="Công nghệ sử dụng" data-en="Technologies">Công nghệ sử dụng</h4>
+                                <div class="flex flex-wrap gap-2 text-sm text-slate-600 dark:text-slate-300">
+                                    <span class="px-3 py-1 bg-slate-100 dark:bg-slate-800 rounded-md border border-slate-200 dark:border-slate-700">C# WinForm</span>
+                                    <span class="px-3 py-1 bg-slate-100 dark:bg-slate-800 rounded-md border border-slate-200 dark:border-slate-700">SQL Server 2019</span>
+                                </div>
+                            </div>
+
+                            <div class="mb-6 bg-slate-50 dark:bg-slate-900/50 p-4 rounded-lg border border-slate-200 dark:border-slate-800">
+                                <h4 class="text-sm font-semibold text-slate-900 dark:text-white mb-2" data-vi="Chức năng chính:" data-en="Key Features:">Chức năng chính:</h4>
+                                <ul class="list-disc list-inside text-sm text-slate-600 dark:text-slate-400 space-y-1">
+                                    <li data-vi="Đăng nhập" data-en="Login">Đăng nhập</li>
+                                    <li data-vi="Quản lý phòng ban/nhân viên/lương" data-en="Manage departments/employees/salary">Quản lý phòng ban/nhân viên/lương</li>
+                                    <li data-vi="Xuất báo cáo" data-en="Export reports">Xuất báo cáo</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="py-20 bg-slate-50 dark:bg-[#0f172a] transition-colors duration-300">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold mb-12 section-title text-slate-900 dark:text-white" data-vi="Học Vấn & Chứng Chỉ" data-en="Education & Certificates">Học Vấn & Chứng Chỉ</h2>
+            
+            <div class="relative border-l-4 border-slate-300 dark:border-slate-800 ml-4 md:ml-6 space-y-12">
+                <!-- Edu Item 1 -->
+                <div class="relative pl-8 md:pl-12">
+                     <div class="absolute -left-3 top-0 w-5 h-5 bg-primary-500 rounded-full border-4 border-slate-100 dark:border-slate-900 shadow-lg shadow-primary-500/50"></div>
+                     <span class="block text-sm text-primary-600 dark:text-primary-400 font-semibold mb-1 uppercase tracking-wider">08/2020 - 04/2025</span>
+                    <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-2" data-vi="Trường Đại học Điện Lực" data-en="Electric Power University">Trường Đại học Điện Lực</h3>
+                    <p class="text-lg text-slate-600 dark:text-slate-300 mb-2" data-vi="Khoa Công nghệ thông tin - Chuyên ngành Công nghệ phần mềm" data-en="Faculty of IT - Major in Software Engineering">Khoa Công nghệ thông tin - Chuyên ngành Công nghệ phần mềm</p>
+                    <div class="inline-block px-3 py-1 bg-green-500/10 text-green-600 dark:text-green-400 rounded-full text-sm font-medium border border-green-500/20" data-vi="Đã tốt nghiệp (GPA: 3.22/4.0)" data-en="Graduated (GPA: 3.22/4.0)">
+                        Đã tốt nghiệp (GPA: 3.22/4.0)
+                    </div>
+                </div>
+
+                <!-- Edu Item 2 -->
+                <div class="relative pl-8 md:pl-12">
+                    <div class="absolute -left-3 top-0 w-5 h-5 bg-primary-500 rounded-full border-4 border-slate-100 dark:border-slate-900 shadow-lg shadow-primary-500/50"></div>
+                    <span class="block text-sm text-primary-600 dark:text-primary-400 font-semibold mb-1 uppercase tracking-wider">11/2023 - 03/2024</span>
+                    <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-2" data-vi="Viện Công nghệ thông tin T3H" data-en="T3H Institute of Information Technology">Viện Công nghệ thông tin T3H</h3>
+                    <p class="text-lg text-slate-600 dark:text-slate-300 mb-2" data-vi="Khoá học Backend C# - Xây dựng trang web thương mại điện tử bằng ASP.NET CORE MVC" data-en="Backend C# Course - Building E-commerce Website with ASP.NET CORE MVC">Khoá học Backend C# - Xây dựng trang web thương mại điện tử bằng ASP.NET CORE MVC</p>
+                </div>
+
+                <!-- Edu Item 3 (Certificate) -->
+                <div class="relative pl-8 md:pl-12">
+                    <div class="absolute -left-3 top-0 w-5 h-5 bg-primary-500 rounded-full border-4 border-slate-100 dark:border-slate-900 shadow-lg shadow-primary-500/50"></div>
+                    <span class="block text-sm text-primary-600 dark:text-primary-400 font-semibold mb-1 uppercase tracking-wider">11/2024</span>
+                    <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-2" data-vi="Chứng chỉ TOEIC" data-en="TOEIC Certificate">Chứng chỉ TOEIC</h3>
+                    <p class="text-lg text-slate-600 dark:text-slate-300" data-vi="Score: 895 (Listening & Reading)" data-en="Score: 895 (Listening & Reading)">Score: <span class="text-slate-900 dark:text-white font-bold">895</span> (Listening & Reading)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-100 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-8 transition-colors duration-300">
+        <div class="container mx-auto px-6 text-center">
+            <p class="text-slate-600 dark:text-slate-400 mb-8 max-w-xl mx-auto" data-vi="Cảm ơn đã ghé thăm hồ sơ của tôi. Rất mong có cơ hội được hợp tác!" data-en="Thanks for visiting my profile. I look forward to collaborating!">
+                Cảm ơn đã ghé thăm hồ sơ của tôi. Rất mong có cơ hội được hợp tác!
+            </p>
+            <div class="flex justify-center space-x-6">
+                <a href="https://github.com/doanhidm1" target="_blank" class="text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white text-2xl transition-colors"><i class="fab fa-github"></i></a>
+                <a href="mailto:doanhidm1@gmail.com" class="text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white text-2xl transition-colors"><i class="fas fa-envelope"></i></a>
+                <a href="tel:0916523843" class="text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white text-2xl transition-colors"><i class="fas fa-phone"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // --- Theme Toggle Logic ---
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const htmlElement = document.documentElement;
+        
+        // Theme init
+        const savedTheme = localStorage.getItem('theme');
+        const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+        if (savedTheme === 'dark' || (!savedTheme && systemPrefersDark)) {
+            htmlElement.classList.add('dark');
+        } else {
+            htmlElement.classList.remove('dark');
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            htmlElement.classList.toggle('dark');
+            localStorage.setItem('theme', htmlElement.classList.contains('dark') ? 'dark' : 'light');
+        });
+
+        // --- Language Toggle Logic ---
+        const langToggleBtn = document.getElementById('lang-toggle');
+        const translatableElements = document.querySelectorAll('[data-vi][data-en]');
+        
+        let currentLang = localStorage.getItem('lang') || 'vi'; // Default to Vietnamese
+
+        function updateLanguage(lang) {
+            translatableElements.forEach(el => {
+                const text = el.getAttribute(`data-${lang}`);
+                if (text) el.innerText = text;
+            });
+            
+            // Update flag visibility
+            const flagVi = document.getElementById('flag-vi');
+            const flagEn = document.getElementById('flag-en');
+
+            if (lang === 'vi') {
+                flagVi.classList.remove('hidden');
+                flagEn.classList.add('hidden');
+            } else {
+                flagVi.classList.add('hidden');
+                flagEn.classList.remove('hidden');
+            }
+            
+            localStorage.setItem('lang', lang);
+        }
+
+        // Init language on load
+        if (currentLang === 'en') {
+            updateLanguage('en');
+        } else {
+             // Even if default is VI, run update to ensure sync if we add more dynamic stuff later
+             updateLanguage('vi'); 
+        }
+
+        langToggleBtn.addEventListener('click', () => {
+            currentLang = currentLang === 'vi' ? 'en' : 'vi';
+            updateLanguage(currentLang);
+        });
+
+    </script>
+
+</body>
+</html>
